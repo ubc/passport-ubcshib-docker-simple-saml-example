@@ -1,0 +1,20 @@
+{
+    "name": "passport-ubcshib-example",
+    "version": "1.0.0",
+    "description": "Example application demonstrating passport-ubcshib integration with local docker-simple-saml",
+    "main": "src/app.js",
+    "scripts": {
+        "start": "node src/app.js",
+        "dev": "nodemon src/app.js"
+    },
+    "dependencies": {
+        "dotenv": "^16.3.1",
+        "express": "^4.18.2",
+        "express-session": "^1.17.3",
+        "passport": "^0.7.0",
+        "passport-ubcshib": "0.1.6"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.1"
+    }
+}
