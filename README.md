@@ -39,7 +39,9 @@ This application demonstrates how to integrate `passport-ubcshib` with a Node.js
     ```bash
     npm run dev
     ```
-3.  Visit `http://localhost:3000`.
+3.  Visit `http://localhost:5001`.
+
+> **Note**: If you change the port from `5001`, you must also update the `docker-simple-saml` configuration in `config/simplesamlphp/saml20-sp-remote.php` and rebuild the container.
 
 ## Project Structure
 

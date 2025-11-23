@@ -4,35 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UBC Shibboleth Example</title>
+    <title>UBC Auth Demo - Example App</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body>
+<body class="landing-page">
     <header>
         <div class="navbar">
             <a href="/" class="logo">UBC Auth Demo</a>
             <div class="nav-links">
-                <a href="/login">Login</a>
+                <a href="/login" class="btn btn-sm">Sign In</a>
             </div>
         </div>
     </header>
 
-    <main>
-        <div class="container">
-            <div class="card">
-                <h1>Welcome to UBC Auth Demo</h1>
-                <p>This application demonstrates how to integrate <code>passport-ubcshib</code> with a Node.js
-                    application.</p>
-                <p>Please login to access the secure dashboard and see role-specific content.</p>
-                <br>
-                <a href="/login" class="btn">Login with CWL</a>
+    <main class="landing-content">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-text">
+                    <h1>Example App Login for UBC CWL</h1>
+                    <p>A simple application showing how to integrate CWL and user authentication into your
+                        JavaScript-based application locally so you are ready when you need to move to staging and
+                        production.</p>
+                    <a href="/login" class="btn btn-large">Login with CWL</a>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="features-grid">
+                    <a href="https://github.com/ubc/docker-simple-saml" target="_blank" class="feature-card">
+                        <h3>docker-simple-saml</h3>
+                        <p>A Docker container acting as a SAML 2.0 Identity Provider for local development.</p>
+                        <span class="link-text">View Repo &rarr;</span>
+                    </a>
+                    <a href="https://github.com/ubc/passport-ubcshib" target="_blank" class="feature-card">
+                        <h3>passport-ubcshib</h3>
+                        <p>Passport.js strategy for UBC Shibboleth authentication integration.</p>
+                        <span class="link-text">View Repo &rarr;</span>
+                    </a>
+                    <a href="https://github.com/ubc/tlef-mongodb-docker" target="_blank" class="feature-card">
+                        <h3>tlef-mongodb-docker</h3>
+                        <p>A simple MongoDB Docker container for local data persistence.</p>
+                        <span class="link-text">View Repo &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
-        <p>passport-ubcshib with docker-simple-saml example app</p>
+        <div class="container">
+            <p>passport-ubcshib with docker-simple-saml example app</p>
+        </div>
     </footer>
 </body>
 

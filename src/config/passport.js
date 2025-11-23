@@ -52,8 +52,9 @@ module.exports = function (passport) {
                 isNewUser = true;
                 user = new User({
                     ubcEduCwlPuid,
-                    displayName: attributes.displayName,
-                    email: attributes.email,
+                    ubcEduCwlPuid,
+                    displayName: attributes.displayName || `${attributes.givenName} ${attributes.sn}`,
+                    email: attributes.email || attributes.mail || attributes.eduPersonPrincipalName,
                     roles: attributes.eduPersonAffiliation || [],
                     attributes: attributes,
                     firstLogin: true
@@ -61,8 +62,8 @@ module.exports = function (passport) {
                 await user.save();
             } else {
                 // Update existing user attributes
-                user.displayName = attributes.displayName;
-                user.email = attributes.email;
+                user.displayName = attributes.displayName || `${attributes.givenName} ${attributes.sn}`;
+                user.email = attributes.email || attributes.mail || attributes.eduPersonPrincipalName;
                 user.roles = attributes.eduPersonAffiliation || [];
                 user.attributes = attributes;
                 // Note: We don't reset firstLogin here, it should be set to false after they see the welcome screen

@@ -4,84 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - UBC Shibboleth Example</title>
+    <title>Dashboard - UBC Auth Demo</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
-    <header>
-        <div class="navbar">
-            <a href="/" class="logo">UBC Auth Demo</a>
-            <div class="nav-links">
-                <a href="/dashboard">Dashboard</a>
-                <a href="/logout">Logout</a>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard" class="logo">UBC Auth Demo</a>
+                <button class="menu-toggle" id="menu-close"
+                    style="color: white; font-size: 1rem; display: none;">✕</button>
             </div>
-        </div>
-    </header>
+            <ul class="nav-menu" id="nav-menu">
+                <!-- Menu items injected by JS -->
+            </ul>
+            <div class="sidebar-footer">
+                <p>passport-ubcshib example</p>
+            </div>
+        </nav>
 
-    <main>
-        <div class="container">
-            <div class="card" style="max-width: 800px;" id="dashboard-content">
-                <h1>Dashboard</h1>
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header-bar">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="menu-toggle" id="menu-toggle">☰</button>
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                </div>
+                <div class="user-profile">
+                    <span id="user-name">Loading...</span>
+                    <a href="/logout" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</a>
+                </div>
+            </header>
 
+            <div id="loading">Loading user data...</div>
+
+            <div id="dashboard-content" style="display: none;">
+                <!-- First Time Login Message -->
                 <div id="first-time-message"
-                    style="display: none; background-color: #d1e7dd; color: #0f5132; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #badbcc;">
+                    style="display: none; background-color: #d1e7dd; color: #0f5132; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border: 1px solid #badbcc;">
                     <strong>Welcome!</strong> This is your first time logging in. We have created a new profile for you.
+                    You will not see this message again.
                 </div>
 
-                <div id="loading">Loading user data...</div>
+                <!-- Role Specific Content Area -->
+                <div id="role-content-area">
+                    <!-- Dynamic content injected here -->
+                </div>
 
-                <div id="user-content" style="display: none;">
+                <!-- User Profile Card -->
+                <div class="card">
+                    <h2>My Profile</h2>
+                    <div style="margin-bottom: 1rem;">
+                        <span id="role-badge" class="role-badge"></span>
+                    </div>
+                    <p><strong>Name:</strong> <span id="display-name"></span></p>
+                    <p><strong>Email:</strong> <span id="user-email"></span></p>
                     <p><strong>CWL PUID:</strong> <span id="user-puid"></span></p>
-                    <div id="role-badge" class="role-badge"></div>
+                </div>
 
-                    <div id="faculty-portal"
-                        style="display: none; background-color: #e3f2fd; padding: 15px; border-radius: 4px; margin-bottom: 20px; border-left: 5px solid #2196f3;">
-                        <h3>Faculty Portal</h3>
-                        <p>Welcome, faculty member! You have access to grading tools, course management, and research
-                            grants.</p>
+                <!-- Attributes Card -->
+                <div class="card">
+                    <h3>SAML Attributes</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="attributes-table">
+                            <thead>
+                                <tr>
+                                    <th>Attribute</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attributes-body">
+                                <!-- Attributes injected here -->
+                            </tbody>
+                        </table>
                     </div>
-
-                    <div id="student-center"
-                        style="display: none; background-color: #e8f5e9; padding: 15px; border-radius: 4px; margin-bottom: 20px; border-left: 5px solid #4caf50;">
-                        <h3>Student Center</h3>
-                        <p>Welcome, student! You can view your grades, register for courses, and access library
-                            resources.</p>
-                    </div>
-
-                    <div id="staff-admin"
-                        style="display: none; background-color: #fff3e0; padding: 15px; border-radius: 4px; margin-bottom: 20px; border-left: 5px solid #ff9800;">
-                        <h3>Staff Admin</h3>
-                        <p>Welcome, staff member! You have access to administrative tools, HR portal, and department
-                            resources.</p>
-                    </div>
-
-                    <div id="guest-view"
-                        style="display: none; background-color: #f5f5f5; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
-                        <h3>Guest View</h3>
-                        <p>You do not have a specific role assigned.</p>
-                    </div>
-
-                    <h3>Your Attributes</h3>
-                    <table class="attributes-table">
-                        <thead>
-                            <tr>
-                                <th>Attribute</th>
-                                <th>Value</th>
-                            </tr>
-                        </thead>
-                        <tbody id="attributes-body">
-                            <!-- Attributes will be inserted here -->
-                        </tbody>
-                    </table>
                 </div>
             </div>
-        </div>
-    </main>
-
-    <footer>
-        <p>passport-ubcshib with docker-simple-saml example app</p>
-    </footer>
+        </main>
+    </div>
 
     <script src="/js/dashboard.js"></script>
 </body>

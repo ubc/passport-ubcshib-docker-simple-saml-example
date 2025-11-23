@@ -7,7 +7,7 @@ module.exports = function (ubcStrategy) {
     router.get('/login', passport.authenticate('ubcshib'));
 
     // Login Callback
-    router.post('/auth/ubcshib/callback',
+    router.post('/auth/saml/callback',
         passport.authenticate('ubcshib', { failureRedirect: '/' }),
         (req, res) => {
             res.redirect('/dashboard');
