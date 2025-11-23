@@ -14,7 +14,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 function renderDashboard(data) {
-    const { user, role, attributes } = data;
+    const { user, role, attributes, isFirstLogin } = data;
+
+    // Show First Time Login Message
+    if (isFirstLogin) {
+        const firstTimeMsg = document.getElementById('first-time-message');
+        if (firstTimeMsg) firstTimeMsg.style.display = 'block';
+    }
+
+    // Display PUID
+    const puidElement = document.getElementById('user-puid');
+    if (puidElement) puidElement.textContent = user.ubcEduCwlPuid;
 
     // Hide loading, show content
     document.getElementById('loading').style.display = 'none';

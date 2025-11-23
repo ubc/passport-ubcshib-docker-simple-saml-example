@@ -23,9 +23,16 @@
         <div class="container">
             <div class="card" style="max-width: 800px;" id="dashboard-content">
                 <h1>Dashboard</h1>
+
+                <div id="first-time-message"
+                    style="display: none; background-color: #d1e7dd; color: #0f5132; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #badbcc;">
+                    <strong>Welcome!</strong> This is your first time logging in. We have created a new profile for you.
+                </div>
+
                 <div id="loading">Loading user data...</div>
 
                 <div id="user-content" style="display: none;">
+                    <p><strong>CWL PUID:</strong> <span id="user-puid"></span></p>
                     <div id="role-badge" class="role-badge"></div>
 
                     <div id="faculty-portal"
@@ -73,7 +80,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2023 UBC Shibboleth Example App</p>
+        <p>passport-ubcshib with docker-simple-saml example app</p>
     </footer>
 
     <script src="/js/dashboard.js"></script>
